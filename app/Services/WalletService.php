@@ -88,10 +88,7 @@ class WalletService
         $this->assertPositive($amountMinor);
 
         return DB::transaction(function () use ($fromWalletId, $toWalletId, $amountMinor, $reference, $metadata) {
-            [$firstId, $secondId] = [$fromWalletId, $toWalletId];
-            sort([$firstId, $secondId]); // consistent lock order
-
-            $wallets = Wallet::whereIn('id', [$fromWalletId, $toWalletId])
+                        $wallets = Wallet::whereIn('id', [$fromWalletId, $toWalletId])
                 ->orderBy('id')
                 ->lockForUpdate()
                 ->get()
@@ -148,3 +145,4 @@ class WalletService
         }
     }
 }
+

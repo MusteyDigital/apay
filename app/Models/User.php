@@ -23,6 +23,10 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'phone',
+        'tier',
+        'nin',
+        'kyc_status',
     ];
 
     /**
@@ -40,6 +44,11 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
+    public function wallet()
+    {
+        return $this->hasOne(\App\Models\Wallet::class);
+    }
+
     protected function casts(): array
     {
         return [
@@ -48,3 +57,5 @@ class User extends Authenticatable
         ];
     }
 }
+
+
